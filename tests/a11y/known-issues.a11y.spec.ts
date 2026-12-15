@@ -97,10 +97,15 @@ test('Cách C - test.fail: giữ nguyên expect, đánh dấu test đang fail v�
     expect(results.violations).toEqual([]);
 });
 
-test('Cách D - baseline: số node lỗi của từng rule không đổi', async ({ axeBuilder }) => {
+test('Cách D - baseline: số node lỗi của từng rule không đổi', async ({ axeBuilder,browserName  }) => {
+    test.skip(browserName !== 'chromium', 'Baseline chỉ đo trên chromium');
     const results = await axeBuilder.analyze();
     await attachAxeResults('axe-results-baseline', results);
 
     const actual = Object.fromEntries(results.violations.map(v => [v.id, v.nodes.length]));
     expect(actual).toEqual(BASELINE);
+    const { 'target-size': targetSize, ...stable } = actual;
+    const { 'target-size': _, ...stableBaseline } = BASELINE;
+    expect(stable).toEqual(stableBaseline);
+    expect(targetSize).toBeGreaterThan(0);
 });

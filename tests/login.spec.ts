@@ -15,6 +15,6 @@ test.describe('Login', () => {
   
   test('Login chậm với performance_glitch_user', async ({ loginPage }) => {
     await loginPage.login('performance_glitch_user', 'secret_sauce');
-    await expect(loginPage.page.getByTestId('title')).toHaveText('Products');
+    await expect(loginPage.page.getByTestId('title')).toHaveText('Products',{ timeout: 15_000 });
   });
 });

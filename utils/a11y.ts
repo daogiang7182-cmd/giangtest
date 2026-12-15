@@ -5,7 +5,7 @@ type AxeRule = { id: string; impact?: string | null; tags: string[]; help: strin
 // 'wcag143' -> '1.4.3'
 const wcagCriteria = (tags: string[]) =>
     tags.filter(t => /^wcag\d{3,}$/.test(t))
-        .map(t => t.replace('wcag', '').split('').join('.'))
+        .map(t => t.replace(/^wcag(\d)(\d)(\d+)$/, '$1.$2.$3'))
         .join(', ');
 
 /** In bảng tóm tắt kết quả axe: mỗi rule 1 dòng, sắp theo impact rồi số node. */
